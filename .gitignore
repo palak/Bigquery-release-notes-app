@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+*.egg-info/
+.dist-info/
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+.env/
+ENV/
+env/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Django stuff (not needed but safe)
+*.log
+local_settings.py
+
+# Flask specific
+instance/
+.webassets-cache
+
+# VS Code settings
+.vscode/
+
+# IDEs
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Secrets / config files
+.env
+*.env

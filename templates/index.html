@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BigQuery Release Notes</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="header">
+        <h1>BigQuery Release Notes</h1>
+        <p class="subtitle">Latest updates from Google Cloud</p>
+    </header>
+<div class="refresh-container">
+    <button id="refreshBtn" class="refresh-btn">
+        Refresh
+        <span id="spinner" class="spinner"></span>
+    </button>
+</div>
+    <main class="container">
+    <div id="notes-container">
+        {% if notes %}
+            {% for note in notes %}
+                <section class="note-card">
+                    <h2 class="note-title">{{ note.title }}</h2>
+                    <time class="note-date">{{ note.updated }}</time>
+                    <div class="note-content">
+                        {{ note.content | safe }}
+                    </div>
+                    {% if note.link %}
+                        <a class="note-link" href="{{ note.link }}" target="_blank" rel="noopener">Read full announcement</a>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        {% else %}
+            <p class="no-notes">No release notes available.</p>
+        {% endif %}
+    </div>
+</main>
+    <footer class="footer">
+        <small>Powered by <a href="https://cloud.google.com/bigquery" target="_blank" rel="noopener">Google BigQuery</a></small><script>
+document.getElementById('refreshBtn').addEventListener('click', function() {
+    const spinner = document.getElementById('spinner');
+    spinner.style.display = 'inline-block';
+    fetch('/api/notes')
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('notes-container');
+            container.innerHTML = '';
+            if (data.length === 0) {
+                container.innerHTML = '<p class="no-notes">No release notes available.</p>';
+                return;
+            }
+            data.forEach(note => {
+                const section = document.createElement('section');
+                section.className = 'note-card';
+                let html = `<h2 class="note-title">${note.title}</h2>` +
+                           `<time class="note-date">${note.updated}</time>` +
+                           `<div class="note-content">${note.content}</div>`;
+                if (note.link) {
+                    html += `<a class="note-link" href="${note.link}" target="_blank" rel="noopener">Read full announcement</a>`;
+                }
+                section.innerHTML = html;
+                container.appendChild(section);
+            });
+        })
+        .catch(err => console.error('Error fetching notes:', err))
+        .finally(() => { spinner.style.display = 'none'; });
+});
+</script>
+    </footer>
+</body>
+</html>

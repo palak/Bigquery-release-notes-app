@@ -1,0 +1,5 @@
+{
+  "summary": "Flask entry point that fetches BigQuery release notes XML and renders them via template.",
+  "updatedAt": "2026-06-17T08:52:21.038577400Z",
+  "userFacing": true
+}
